@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apa la Papa - Gestión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="apple-touch-icon" href="logo.png">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="logo.png" alt="Apa la Papa" class="app-logo">
+            </div>
+            <nav>
+                <button class="nav-btn active" data-tab="dashboard">
+                    <span class="icon">&#128202;</span> Panel Principal
+                </button>
+                <button class="nav-btn" data-tab="clients">
+                    <span class="icon">&#128101;</span> Clientes
+                </button>
+                <button class="nav-btn" data-tab="sales">
+                    <span class="icon">&#128176;</span> Nueva Venta
+                </button>
+                <button class="nav-btn" data-tab="payments">
+                    <span class="icon">&#128179;</span> Cobros de Clientes
+                </button>
+                <button class="nav-btn" data-tab="reports">
+                    <span class="icon">&#128200;</span> Ganancias
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <header style="flex-direction:column; align-items:flex-start; gap:1rem;">
+                    <div>
+                        <h2>Resumen General</h2>
+                        <p class="date-display" id="currentDate" style="display:inline-block; margin-right: 1rem;">
+                            Cargando fecha...</p>
+                        <div id="priceBadges" style="display:inline-flex; gap:0.5rem; flex-wrap:wrap;">
+                            <span id="todayCostBadge" class="price-badge"
+                                style="display:none; background:rgba(139, 92, 246, 0.2); color:var(--primary); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; border: 1px solid var(--primary); cursor:pointer;">
+                                🥔 Costo Compra: <span id="todayCostDisplay">$0</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <button class="btn-icon" id="exportBtn" title="Descargar Reporte Excel"
+                            style="color:var(--accent); border-color:var(--accent); display:flex; align-items:center; gap:0.5rem;">
+                            <span class="icon">&#128190;</span> <span>Reporte Excel</span>
+                        </button>
+                        <button class="btn-icon" id="backupBtn" title="Guardar Copia de Seguridad Completa"
+                            style="color:var(--primary); border-color:var(--primary); display:flex; align-items:center; gap:0.5rem;">
+                            <span class="icon">💾</span> <span>Backup JSON</span>
+                        </button>
+                        <button class="btn-icon" onclick="document.getElementById('importFile').click()"
+                            title="Restaurar Copia de Seguridad"
+                            style="color:#f59e0b; border-color:#f59e0b; display:flex; align-items:center; gap:0.5rem;">
+                            <span class="icon">📂</span> <span>Restaurar</span>
+                        </button>
+                        <button class="btn-icon" id="whatsappBackupBtn" title="Enviar Backup por WhatsApp"
+                            style="color:#25d366; border-color:#25d366; display:flex; align-items:center; gap:0.5rem;">
+                            <span class="icon">💬</span>
+                        </button>
+                        <button class="btn-icon" id="cloudConfigBtn" title="Configurar Respaldo en Google Drive"
+                            style="color:#4285F4; border-color:#4285F4; display:flex; align-items:center; gap:0.5rem;">
+                            <span class="icon">☁️</span>
+                        </button>
+                        <input type="file" id="importFile" accept=".json" style="display:none">
+                    </div>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Ventas Totales (Bolsas)</h3>
+                        <p class="stat-value"><span id="totalVolume">0</span> <small
+                                style="font-size:0.9rem; font-weight:400; opacity:0.8;">Bolsas</small></p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Saldo por Cobrar (Clientes)</h3>
+                        <p class="stat-value" id="totalReceivable" style="color:var(--accent)">$0</p>
+                    </div>
+                    <div class="stat-card" style="grid-column: span 2;">
+                        <h3>Cobros Totales</h3>
+                        <p class="stat-value" id="totalPayments" style="color:var(--accent)">$0</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Actividad Reciente</h3>
+                    <ul id="activityList" class="activity-list">
+                        <!-- Activity items will go here -->
+                        <li class="empty-state">No hay actividad reciente.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Clients View -->
+            <section id="clients" class="view">
+                <header style="flex-wrap: wrap; gap: 1rem; align-items: center;">
+                    <h2 style="font-size: 1.5rem;">Cuentas</h2>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <button class="btn-primary" id="triggerSearchBtn"
+                            style="width:auto; padding:0.5rem 0.8rem; font-size: 0.85rem; background:rgba(16, 185, 129, 0.1); border:1px solid var(--accent); color:var(--accent);">🔍
+                            Busqueda</button>
+                        <button class="btn-primary" id="addClientBtn"
+                            style="width:auto; padding:0.5rem 0.8rem; font-size: 0.85rem;">+ Nuevo</button>
+                    </div>
+                </header>
+
+                <div id="searchBarContainer" style="margin-bottom:1.5rem; display:none;">
+                    <input type="text" id="searchInput" placeholder="Escribe el nombre del cliente..."
+                        style="padding:1rem; border-radius:15px; border:2px solid var(--primary);">
+                </div>
+                <div class="clients-list" id="clientsList">
+                    <!-- Client cards will go here -->
+                </div>
+            </section>
+
+
+            <!-- Sales View -->
+            <section id="sales" class="view">
+                <header>
+                    <h2>🥔 Registrar Entrega (Venta)</h2>
+                </header>
+                <div class="form-container">
+                    <form id="saleForm">
+                        <div class="form-group">
+                            <label>Cliente</label>
+                            <div class="searchable-container" style="position:relative;">
+                                <input type="text" id="saleClientSearch" placeholder="🔍 Buscar cliente..."
+                                    style="margin-bottom:0.5rem;">
+                                <select id="saleClientSelect" required size="5" style="height:auto;">
+                                    <option value="">Seleccionar Cliente...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="display:flex; gap:1rem;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Cantidad de Bolsas</label>
+                                <input type="number" id="saleBags" step="1" min="1" placeholder="0" required>
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Precio por Bolsa ($)</label>
+                                <input type="number" id="salePrice" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label>Nota / Comentario (Opcional)</label>
+                            <input type="text" id="saleNote" placeholder="Ej. Variedad Desiree, Entrega en bodega...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Total a Cargar en Cuenta</label>
+                            <div class="calculated-value" id="saleTotal">$0.00</div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Confirmar Entrega (Venta)</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+
+            <!-- Payments View -->
+            <section id="payments" class="view">
+                <header>
+                    <h2>💸 Registrar Pago o Cobro</h2>
+                </header>
+
+                <div class="form-container" id="clientPaymentFormContainer">
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label>Cliente</label>
+                            <div class="searchable-container" style="position:relative;">
+                                <input type="text" id="paymentClientSearch" placeholder="🔍 Buscar cliente..."
+                                    style="margin-bottom:0.5rem;">
+                                <select id="paymentClientSelect" required size="5" style="height:auto;">
+                                    <option value="">Seleccionar Cliente...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Saldo Actual (Deuda)</label>
+                            <div class="calculated-value" id="currentDebt">$0.00</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Monto Recibido ($)</label>
+                            <input type="number" id="paymentAmount" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nota / Comentario</label>
+                            <input type="text" id="paymentNote" placeholder="Ej. Transferencia, Efectivo...">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Registrar Cobro</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Client Details View (Statement) -->
+            <section id="client-details" class="view">
+                <header style="align-items:center;">
+                    <div style="display:flex; align-items:center; gap:0.5rem; flex:1;">
+                        <button class="nav-btn" style="width:auto; padding:0.5rem;" onclick="showClients()">⬅</button>
+                        <h2 id="detailClientName"
+                            style="font-size:1.4rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                            Nombre</h2>
+                        <div style="display:flex; gap:0.2rem;">
+                            <button class="btn-icon" id="downloadClientBtn" title="Descargar Cartola"
+                                style="margin-left:0.5rem;">
+                                📥
+                            </button>
+                            <button class="btn-icon" onclick="document.getElementById('importClientCsv').click()"
+                                title="Importar Cartola (CSV)" style="margin-left:0.2rem;">
+                                📤
+                            </button>
+                            <input type="file" id="importClientCsv" accept=".csv" style="display:none">
+                        </div>
+                    </div>
+                    <div class="client-summary-box" style="text-align:right;">
+                        <small style="color:var(--text-muted); display:block; font-size:0.8rem;" id="balanceLabel">Saldo
+                            Actual</small>
+                        <div id="detailClientBalance" class="calculated-value" style="font-size:1.5rem;">$0</div>
+                    </div>
+                </header>
+
+                <div class="statement-container"
+                    style="background:var(--bg-card); padding:1.5rem; border-radius:16px; border:1px solid var(--border);">
+                    <h3 style="margin-bottom:1.5rem; color:var(--text-muted);">Cuenta Corriente (Cartola)</h3>
+                    <div class="table-responsive" style="overflow-x:auto;">
+                        <table class="statement-table" style="width:100%; border-collapse:collapse;">
+                            <thead>
+                                <tr style="border-bottom:1px solid var(--border); text-align:left;">
+                                    <th style="padding:1rem;">Fecha</th>
+                                    <th style="padding:1rem;">Movimiento</th>
+                                    <th style="padding:1rem;">Bolsas</th>
+                                    <th style="padding:1rem; text-align:right;">Debe<br><small>(Entregas)</small>
+                                    </th>
+                                    <th style="padding:1rem; text-align:right;">Haber<br><small>(Pagos)</small></th>
+                                    <th style="padding:1rem; text-align:right;">Saldo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="statementBody">
+                                <!-- Rows will act here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reports" class="view">
+                <header>
+                    <h2>📈 Reporte de Ganancias</h2>
+                </header>
+                <div class="form-container" style="margin-bottom:2rem;">
+                    <div class="form-row">
+                        <div class="form-group" style="flex:1;">
+                            <label>Desde</label>
+                            <input type="date" id="reportStart">
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <label>Hasta</label>
+                            <input type="date" id="reportEnd">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="calcProfitBtn">Calcular Ganancias del Periodo</button>
+                </div>
+
+                <div id="profitResults" style="display:none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Ventas Netas</h3>
+                            <p class="stat-value" id="reportRevenue" style="color:var(--accent)">$0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Costos de Compra</h3>
+                            <p class="stat-value" id="reportCost" style="color:#f43f5e">$0</p>
+                        </div>
+                        <div class="stat-card" style="grid-column: 1 / -1;">
+                            <h3>Ganancia Neta ESTIMADA</h3>
+                            <p class="stat-value" id="reportNetProfit" style="font-size:2rem;">$0</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:2rem;">
+                        <h3 style="margin-bottom:1rem; color:var(--text-muted); font-size:1rem;">Detalle del Periodo
+                        </h3>
+                        <div class="table-container">
+                            <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                                <thead>
+                                    <tr style="text-align:left; border-bottom:2px solid var(--border);">
+                                        <th style="padding:0.8rem;">Fecha</th>
+                                        <th style="padding:0.8rem;">Cliente</th>
+                                        <th style="padding:0.8rem;">Bolsas</th>
+                                        <th style="padding:0.8rem; text-align:right;">Venta</th>
+                                        <th style="padding:0.8rem; text-align:right;">Costo</th>
+                                        <th style="padding:0.8rem; text-align:right;">Ganancia</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportDetailsBody">
+                                    <!-- Rows here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeClientModal">&times;</span>
+            <h2 id="clientModalTitle">Agregar Cliente</h2>
+            <form id="clientForm">
+                <input type="hidden" id="clientIdEdit"> <!-- Hidden ID for editing -->
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="clientName" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono / Contacto</label>
+                    <input type="text" id="clientContact" placeholder="Ej. +56 9 1234 5678">
+                </div>
+                <button type="submit" class="btn-primary">Guardar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cloudModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeCloudModal">&times;</span>
+            <h2>☁️ Respaldo en la Nube</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">
+                Pega aquí la URL de tu Google Script para que la App guarde una copia en tu Drive automáticamente cada
+                vez que la abras.
+            </p>
+            <div class="form-group">
+                <label>URL del Script de Google</label>
+                <input type="text" id="googleScriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            </div>
+            <button class="btn-primary" id="saveCloudConfig">Guardar y Vincular</button>
+            <div id="cloudStatus" style="margin-top:1rem; font-size:0.85rem; text-align:center;"></div>
+        </div>
+        <div id="transactionModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" id="closeTransModal">&times;</span>
+                <h2>Editar Movimiento</h2>
+                <form id="transactionEditForm">
+                    <input type="hidden" id="editTransId">
+                    <input type="hidden" id="editTransType">
+
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="datetime-local" id="editTransDate" required>
+                    </div>
+
+                    <!-- Only visible for sales -->
+                    <div id="editSaleFields">
+                        <div class="form-row" style="display:flex; gap:1rem;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Bolsas</label>
+                                <input type="number" id="editTransBags" step="1" min="1">
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Precio Unit. Venta</label>
+                                <input type="number" id="editTransPrice" step="0.01" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio Unit. Costo (Compra)</label>
+                            <input type="number" id="editTransCost" step="0.01" min="0" placeholder="Ej: 5500">
+                            <small style="color:var(--text-muted)">Dejar en blanco para usar el costo diario
+                                general.</small>
+                        </div>
+                    </div>
+
+                    <!-- Visible for both (Total/Amount) -->
+                    <div class="form-group">
+                        <label id="editAmountLabel">Monto Total ($)</label>
+                        <input type="number" id="editTransTotal" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nota</label>
+                        <input type="text" id="editTransNote">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Daily Prices Modal -->
+        <div id="costModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal"
+                    onclick="document.getElementById('costModal').style.display = 'none'">&times;</span>
+                <h2 style="margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                    <span style="font-size:2rem;">🥔</span> Costo de Compra de Hoy
+                </h2>
+                <p style="color:var(--text-muted); margin-bottom:1.5rem; line-height:1.5;"> Ingresá el precio que
+                    pagaste en
+                    el campo hoy. Este valor se usará para calcular tu ganancia en cada venta.</p>
+                <form id="dailyCostForm">
+                    <div class="form-group">
+                        <label>Precio COMPRA (Costo por Bolsa)</label>
+                        <input type="number" id="todayCostPrice" step="1" min="0" placeholder="Ej: 8500" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Guardar Costo y Continuar</button>
+                </form>
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+        <script>
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js')
+                    .then(() => console.log('Apa la Papa App Instalada'));
+            }
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,587 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --primary: #8b5cf6;
+    /* Violet */
+    --primary-hover: #7c3aed;
+    --accent: #10b981;
+    /* Emerald for money/success */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --glass: rgba(30, 41, 59, 0.7);
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.app-logo {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    max-height: 180px;
+}
+
+.logo h1 {
+    display: none;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.nav-btn .icon {
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+    position: relative;
+}
+
+header {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.date-display {
+    color: var(--text-muted);
+}
+
+/* Views */
+.view {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.stat-card h3 {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+.stat-card .stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Forms */
+.form-container {
+    max-width: 600px;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group.half {
+    width: 48%;
+    /* Fallback */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+.calculated-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.btn-icon {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.btn-icon:hover {
+    background: var(--bg-card);
+    border-color: var(--primary);
+}
+
+header .btn-primary {
+    width: auto;
+}
+
+/* Activity List */
+.activity-list {
+    list-style: none;
+}
+
+.activity-item {
+    background: var(--bg-card);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+}
+
+.activity-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.activity-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.activity-amount {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.activity-amount.positive {
+    color: var(--accent);
+}
+
+.activity-amount.negative {
+    color: #f43f5e;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+/* Client Card */
+.clients-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.client-card {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    /* Slightly thicker for status indicator */
+    transition: var(--transition);
+}
+
+.client-card:hover {
+    transform: translateY(-5px);
+}
+
+.client-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.client-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.client-debt {
+    color: #f43f5e;
+    font-weight: 700;
+}
+
+.client-debt.clean {
+    color: var(--accent);
+}
+
+.client-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    background: var(--bg-dark);
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.btn-small:hover {
+    color: white;
+    background: var(--primary);
+}
+
+/* Statement Table Helpers */
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    /* Fixed Bottom Nav for Mobile App feel */
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        padding: 0.5rem;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        flex-direction: row;
+        justify-content: space-between;
+        z-index: 1000;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+        background: rgba(30, 41, 59, 0.98);
+    }
+
+    /* Hide Logo */
+    .logo {
+        display: none;
+    }
+
+    /* Nav Layout */
+    .sidebar nav {
+        display: flex;
+        width: 100%;
+        gap: 0.5rem;
+        justify-content: space-around;
+    }
+
+    /* Hide the Export container on mobile nav to save space */
+    .sidebar>nav>div {
+        display: none;
+    }
+
+    .nav-btn {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0.5rem;
+        font-size: 0.7rem;
+        margin-bottom: 0;
+        text-align: center;
+        flex: 1;
+    }
+
+    .nav-btn .icon {
+        margin-right: 0;
+        margin-bottom: 4px;
+        font-size: 1.4rem;
+    }
+
+    /* Main Content Spacing */
+    .main-content {
+        padding: 1rem;
+        padding-bottom: 90px;
+        /* Prevent content behind nav */
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .stat-card .stat-value {
+        font-size: 2rem;
+    }
+
+    /* Make modal inputs stacked nicely */
+    .form-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* Compact Header for Mobile */
+    header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    header h2 {
+        width: 100%;
+        /* Title takes full width on mobile */
+        font-size: 1.5rem;
+        margin-bottom: 0.2rem;
+    }
+
+    header>div {
+        margin: 0 !important;
+        /* Reset margin for search container */
+        width: 100%;
+    }
+
+    header button {
+        width: 100%;
+    }
+
+    /* Client Card Compact Mobile */
+    .clients-list {
+        grid-template-columns: 1fr;
+        /* Single column on mobile */
+        gap: 0.8rem;
+    }
+
+    .client-card {
+        padding: 1rem;
+    }
+
+    .client-header-compact {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .client-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .client-name {
+        font-size: 1.1rem;
+    }
+
+    .client-phone {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .client-debt {
+        font-size: 1rem;
+    }
+}
+
+/* --- Generic Styles (Desktop & Mobile) --- */
+
+/* Actions Column */
+.actions-cell {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.btn-mini {
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.btn-edit {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #d97706;
+}
+
+.btn-delete {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+}
+
+/* Modal tweaks */
+/* Note: form-row is now responsive above */
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-actions {
+    margin-top: 1rem;
+}
